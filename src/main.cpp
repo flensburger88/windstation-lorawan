@@ -84,12 +84,14 @@ static bool loraBegin() {
     return false;
   }
   SPI.begin(LORA_SCK, LORA_MISO, LORA_MOSI, LORA_NSS);
-  int16_t st = radio.begin();
+  // Heltec V3: TCXO an DIO3 braucht 1,8 V (RadioLib-Standard wäre 1,6 V)
+  int16_t st = radio.begin(868.1, 125.0, 9, 7, RADIOLIB_SX126X_SYNC_WORD_PRIVATE, 14, 8, LORA_TCXO_V);
   if (st != RADIOLIB_ERR_NONE) {
     Serial.printf("[LoRa] SX1262 Init-Fehler %d\n", st);
     snprintf(loraLine, sizeof(loraLine), "SX1262 Fehler %d", st);
     return false;
   }
+  radio.setRxBoostedGainMode(true);  // ~2 dB mehr Empfindlichkeit für Downlinks
   Serial.println(F("[LoRa] SX1262 ok"));
   return true;
 }
@@ -99,7 +101,9 @@ static void tryJoin() {
   Serial.println(F("[LoRa] OTAA-Join ..."));
   node.beginOTAA(LW_JOIN_EUI, LW_DEV_EUI, nwkKey, appKey);
   restoreNonces();
-  int16_t st = node.activateOTAA();
+  // Join mit robuster Datenrate (EU868 DR0 = SF12): bei schwacher Verbindung
+  // kommt der Join-Accept im RX1-Fenster mit derselben Datenrate zurück.
+  int16_t st = node.activateOTAA(LORAWAN_JOIN_DR);
   saveNonces();
   if (st == RADIOLIB_LORAWAN_NEW_SESSION) {
     joined = true;

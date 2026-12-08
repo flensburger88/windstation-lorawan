@@ -21,6 +21,7 @@
 #define LORA_RST   12
 #define LORA_BUSY  13
 #define LORA_DIO1  14
+#define LORA_TCXO_V 1.8f
 
 // ---------------------------------------------------------------------------
 // Windsensor (an Header J3; beides RTC-GPIOs -> später ULP-Zähler möglich)
@@ -46,6 +47,7 @@
 // LoRaWAN / Sende-Logik (Prototyp: festes Intervall, Tag/Nacht kommt später)
 // ---------------------------------------------------------------------------
 #define LORAWAN_FPORT        1
+#define LORAWAN_JOIN_DR      0    // EU868: DR0 = SF12 (max. Reichweite), DR3 = SF9
 #define SEND_INTERVAL_MIN    5    // TTN Fair Use: <= 30 s Airtime pro Tag
 #define MANUAL_MIN_SPACING_S 30   // PRG-Taste: frühestens alle 30 s
 #define MAX_QUEUED_MINUTES   15
