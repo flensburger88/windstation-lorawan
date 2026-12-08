@@ -31,6 +31,28 @@ aus und sendet Minutenwerte per LoRaWAN an TTN.
    **PRG-Taste** = sofort senden + LinkCheck (für Reichweitentests, max. alle 30 s; jeder LinkCheck kostet einen
    der 10 TTN-Downlinks pro Tag).
 
+## Feldtest (Abdeckung prüfen, ohne Laptop)
+
+```
+pio run -e feldtest -t upload
+```
+
+Der Heltec läuft an einer Powerbank (mit „Always-on“-Modus, sonst schaltet sie bei geringem Strom ab).
+- Er versucht den Join mit SF12, bei Fehlschlag alle 60 s erneut.
+- Nach dem Join schickt er alle 2 min einen Uplink mit LinkCheck.
+- Das OLED zeigt `JOIN OK`/`KEIN JOIN`, die Anzahl der Gateways, die Reserve in dB und RSSI/SNR des Downlinks.
+- Die PRG-Taste löst sofort eine Messung aus.
+- Alles wird in `/feldtest.csv` (LittleFS) protokolliert. Zum Auslesen am PC im seriellen Monitor `d` senden, `c` löscht das Log.
+
+Auch ein fehlgeschlagener Join liefert Daten: In der TTN-Konsole (Live data) steht bei jedem Join-Request,
+welche Gateways ihn gehört haben, mit RSSI und SNR. Wichtig: **Den Heltec nicht während eines Joins resetten**,
+sonst wird die DevNonce doppelt verwendet und TTN lehnt den nächsten Join ab.
+
+## A/B-Funktest mit zwei Heltecs
+
+`pio run -e p2p_tx -t upload --upload-port COMx` und `pio run -e p2p_rx -t upload --upload-port COMy`:
+Senden und Empfangen direkt zwischen den Boards, ohne TTN (869,525 MHz, abwechselnd SF9 und SF12).
+
 ## Konfiguration
 
 `src/config.h`: Pins, Anemometer-Faktor (`ANEMO_MS_PER_HZ`), Pull-up, Nordabgleich (`VANE_OFFSET_DEG`),
