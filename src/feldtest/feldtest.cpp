@@ -20,7 +20,9 @@
 #include "../config.h"
 #include "../secrets.h"
 
+#ifndef FT_DR
 #define FT_DR              0        // EU868 DR0 = SF12, maximale Reichweite
+#endif
 #define FT_JOIN_RETRY_MS   60000UL
 #define FT_UPLINK_MS       120000UL // SF12 ~1,2 s Airtime -> ~1 % Duty Cycle
 #define FT_MANUAL_MIN_MS   30000UL
@@ -117,6 +119,11 @@ static void saveNonces() {
   store.end();
 }
 
+// RX-Fenster-Toleranz: RadioLib-Standard 10 ms ist bei SF12 zu knapp (Join-Accept wird verpasst)
+#ifndef FT_SCAN_GUARD_MS
+#define FT_SCAN_GUARD_MS   200
+#endif
+
 static void doJoin() {
   busy = true; draw();
   joinTries++;
@@ -195,6 +202,7 @@ void setup() {
   int16_t st = radio.begin(868.1, 125.0, 9, 7, RADIOLIB_SX126X_SYNC_WORD_PRIVATE, 14, 8, LORA_TCXO_V);
   radioOk = (st == RADIOLIB_ERR_NONE) && LW_DEV_EUI != 0;
   if (radioOk) radio.setRxBoostedGainMode(true);
+  node.scanGuard = FT_SCAN_GUARD_MS;
   logLine("BOOT,radio=%d,akku_mv=%u", st, vbatMv);
   nextActionMs = millis() + 2000;
   draw();

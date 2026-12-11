@@ -92,6 +92,7 @@ static bool loraBegin() {
     return false;
   }
   radio.setRxBoostedGainMode(true);  // ~2 dB mehr Empfindlichkeit für Downlinks
+  node.scanGuard = LORAWAN_SCAN_GUARD_MS;  // RX-Fenster-Toleranz, RadioLib-Standard 10 ms verpasst bei SF12 den Join-Accept
   Serial.println(F("[LoRa] SX1262 ok"));
   return true;
 }

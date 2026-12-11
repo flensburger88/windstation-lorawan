@@ -48,6 +48,7 @@
 // ---------------------------------------------------------------------------
 #define LORAWAN_FPORT        1
 #define LORAWAN_JOIN_DR      0    // EU868: DR0 = SF12 (max. Reichweite), DR3 = SF9
+#define LORAWAN_SCAN_GUARD_MS 200 // RX-Fenster ±200 ms; mit 10 ms (RadioLib-Standard) scheitert der SF12-Join
 #define SEND_INTERVAL_MIN    5    // TTN Fair Use: <= 30 s Airtime pro Tag
 #define MANUAL_MIN_SPACING_S 30   // PRG-Taste: frühestens alle 30 s
 #define MAX_QUEUED_MINUTES   15
