@@ -1,5 +1,5 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1120 760" font-family="Segoe UI, Arial, sans-serif" font-size="13">
-  <rect width="1120" height="760" fill="#ffffff"/>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1440 760" font-family="Segoe UI, Arial, sans-serif" font-size="13">
+  <rect width="1440" height="760" fill="#ffffff"/>
   <defs>
     <marker id="arr" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto">
       <path d="M0,0 L10,5 L0,10 z" fill="#555"/>
@@ -113,7 +113,7 @@
     <circle cx="890" cy="351" r="5" fill="#ffd54f"/><text x="900" y="355">GPIO 7</text>
     <circle cx="890" cy="470" r="5" fill="#ffd54f"/><text x="900" y="474">GND</text>
   </g>
-  <text x="900" y="290" fill="#c8e6c9" font-size="11">alle vier an Stiftleiste J3</text>
+  <text x="900" y="290" fill="#c8e6c9" font-size="11">alle an Stiftleiste J3</text>
   <text x="900" y="304" fill="#c8e6c9" font-size="11">(Beschriftung auf der</text>
   <text x="900" y="318" fill="#c8e6c9" font-size="11">Platine prüfen)</text>
   <!-- OLED -->
@@ -122,8 +122,8 @@
   <text x="968" y="214" fill="#7fd3ff" font-size="10">Ri 225 SW 2010mV</text>
   <text x="968" y="228" fill="#7fd3ff" font-size="10">Up#3 DR5 5 Min</text>
   <!-- PRG/RST -->
-  <rect x="960" y="380" width="24" height="16" rx="3" fill="#ccc"/><text x="958" y="412" fill="#fff" font-size="10">PRG</text>
-  <rect x="1020" y="380" width="24" height="16" rx="3" fill="#ccc"/><text x="1018" y="412" fill="#fff" font-size="10">RST</text>
+  <rect x="920" y="380" width="24" height="16" rx="3" fill="#ccc"/><text x="918" y="412" fill="#fff" font-size="10">PRG</text>
+  <rect x="975" y="380" width="24" height="16" rx="3" fill="#ccc"/><text x="973" y="412" fill="#fff" font-size="10">RST</text>
   <text x="900" y="432" fill="#c8e6c9" font-size="11">PRG = sofort senden</text>
   <!-- USB-C -->
   <rect x="955" y="500" width="50" height="16" rx="5" fill="#9e9e9e" stroke="#555"/>
@@ -137,6 +137,36 @@
   <rect x="1088" y="40" width="14" height="58" rx="5" fill="#333"/>
   <text x="1075" y="40" text-anchor="end" fill="#b71c1c" font-weight="bold" font-size="12">868-MHz-Antenne (IPEX/u.FL)</text>
   <text x="1075" y="56" text-anchor="end" fill="#b71c1c" font-size="12">IMMER vor dem Einschalten anstecken!</text>
+
+  <!-- ===== Reserve-Pins (J3) ===== -->
+  <text x="1130" y="200" font-weight="bold" fill="#6a1b9a">Reserve: jetzt mitlöten, noch nicht anschließen</text>
+  <text x="1130" y="217" font-size="11" fill="#666">Pos. = Position an J3, von der USB-Seite gezählt</text>
+  <line x1="1080" y1="254" x2="1130" y2="254" stroke="#6a1b9a" stroke-width="2" stroke-dasharray="6,4"/>
+  <circle cx="1070" cy="254" r="5" fill="#ce93d8"/><text x="1060" y="258" text-anchor="end" font-size="12" fill="#fff">GPIO 5</text>
+  <rect x="1130" y="233" width="280" height="42" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-dasharray="6,4"/>
+  <text x="1140" y="250" font-size="12" font-weight="bold">Pull-up der Windfahne schalten</text>
+  <text x="1140" y="267" font-size="11" fill="#555">R2 oben an GPIO5 statt 3V3 (spart Strom)</text>
+  <text x="1402" y="250" text-anchor="end" font-size="11" fill="#6a1b9a">Pos. 16</text>
+  <line x1="1080" y1="304" x2="1130" y2="304" stroke="#6a1b9a" stroke-width="2" stroke-dasharray="6,4"/>
+  <circle cx="1070" cy="304" r="5" fill="#ce93d8"/><text x="1060" y="308" text-anchor="end" font-size="12" fill="#fff">GPIO 4</text>
+  <rect x="1130" y="283" width="280" height="42" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-dasharray="6,4"/>
+  <text x="1140" y="300" font-size="12" font-weight="bold">Temperatur am Akku (DS18B20)</text>
+  <text x="1140" y="317" font-size="11" fill="#555">Datenleitung, 4,7 kΩ nach 3V3</text>
+  <text x="1402" y="300" text-anchor="end" font-size="11" fill="#6a1b9a">Pos. 15</text>
+  <line x1="1080" y1="354" x2="1130" y2="354" stroke="#6a1b9a" stroke-width="2" stroke-dasharray="6,4"/>
+  <circle cx="1070" cy="354" r="5" fill="#ce93d8"/><text x="1060" y="358" text-anchor="end" font-size="12" fill="#fff">GPIO 3</text>
+  <rect x="1130" y="333" width="280" height="42" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-dasharray="6,4"/>
+  <text x="1140" y="350" font-size="12" font-weight="bold">frei, z. B. Panelspannung</text>
+  <text x="1140" y="367" font-size="11" fill="#555">nur über Teiler 220 kΩ / 100 kΩ, max. 3,3 V</text>
+  <text x="1402" y="350" text-anchor="end" font-size="11" fill="#6a1b9a">Pos. 14</text>
+  <line x1="1080" y1="404" x2="1130" y2="404" stroke="#6a1b9a" stroke-width="2" stroke-dasharray="6,4"/>
+  <circle cx="1070" cy="404" r="5" fill="#ce93d8"/><text x="1060" y="408" text-anchor="end" font-size="12" fill="#fff">GPIO 2</text>
+  <rect x="1130" y="383" width="280" height="42" rx="6" fill="#f3e5f5" stroke="#6a1b9a" stroke-dasharray="6,4"/>
+  <text x="1140" y="400" font-size="12" font-weight="bold">Laden unter 0 °C sperren</text>
+  <text x="1140" y="417" font-size="11" fill="#555">über MOSFET, Schaltung noch offen</text>
+  <text x="1402" y="400" text-anchor="end" font-size="11" fill="#6a1b9a">Pos. 13</text>
+  <text x="1130" y="450" font-size="11" fill="#666">Übrige J3: GND = Pos. 1, 3V3 = Pos. 2/3,</text>
+  <text x="1130" y="465" font-size="11" fill="#666">GPIO 6 = Pos. 17, GPIO 7 = Pos. 18</text>
 
   <!-- ===== Messen / Hinweise ===== -->
   <rect x="30" y="360" width="250" height="185" rx="10" fill="#fffde7" stroke="#e0c060"/>
@@ -152,7 +182,7 @@
   <text x="45" y="538" font-size="12">in wind.cpp)</text>
 
   <!-- ===== Später: Energie ===== -->
-  <rect x="30" y="575" width="1060" height="165" rx="10" fill="none" stroke="#888" stroke-dasharray="8,6"/>
+  <rect x="30" y="575" width="1380" height="165" rx="10" fill="none" stroke="#888" stroke-dasharray="8,6"/>
   <text x="45" y="598" font-weight="bold" fill="#555">Später am Mast (nicht für den Prototyp)</text>
   <rect x="60" y="625" width="170" height="70" rx="6" fill="#e3f2fd" stroke="#555"/>
   <text x="72" y="652" font-weight="bold">Solarpanel 6 V</text><text x="72" y="670" font-size="12">3–5 W, Süd, ~60°</text>

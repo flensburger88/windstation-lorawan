@@ -236,15 +236,15 @@ void setup() {
   if (!loraBegin()) nextJoinMs = UINT32_MAX;
 #endif
   drawDisplay();
-  Serial.println(F("Spalten: Pulse/s | Hz | m/s | Boe Min | Fahne mV | Index | Abw. mV | Richtung"));
+  Serial.println(F("Spalten: Pulse/s | Hz | m/s | Boe Min | Fahne mV | Pruef roh | Richtung"));
 }
 
 void loop() {
   if (windTick()) {
     const LiveValues& lv = windLive();
-    Serial.printf("%3lu | %5.2f | %5.2f | %5.2f | %4u mV | %2u | %4d | %s %d\n",
+    Serial.printf("%3lu | %5.2f | %5.2f | %5.2f | %4u mV | %4u | %s %d\n",
                   (unsigned long)lv.pulses1s, lv.hz, lv.speed, lv.gustMinute, lv.vaneMv,
-                  lv.vaneIndex, lv.vaneErrMv, compassName(lv.dirDeg), lv.dirDeg);
+                  lv.vanePulledRaw, compassName(lv.dirDeg), lv.dirDeg);
     drawDisplay();
   }
 

@@ -1,0 +1,107 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 900" font-family="Segoe UI, Arial, sans-serif">
+<rect width="1200" height="900" fill="#fff"/>
+<text x="30" y="40" font-size="22" fill="#222" text-anchor="start" font-weight="bold">Windstation Kollund – Verkabelung Davis-Sensor</text>
+<text x="30" y="62" font-size="13" fill="#666" text-anchor="start">Davis-Windsensor (20-kΩ-Poti + Reed) an Heltec WiFi LoRa 32 V3 · ersetzt für diesen Sensor die Skizze verdrahtung.png</text>
+<rect x="30" y="110" width="270" height="550" rx="10" fill="#f4f7fb" stroke="#8aa"/>
+<text x="45" y="135" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Kabel vom Davis-Sensor</text>
+<text x="45" y="168" font-size="15" fill="#222" text-anchor="start" font-weight="bold">GRÜN</text>
+<text x="45" y="186" font-size="12" fill="#555" text-anchor="start">Windrichtung (Schleifer)</text>
+<rect x="262" y="158" width="38" height="24" rx="4" fill="#2e7d32" stroke="#333"/>
+<text x="45" y="238" font-size="15" fill="#222" text-anchor="start" font-weight="bold">SCHWARZ</text>
+<text x="45" y="256" font-size="12" fill="#555" text-anchor="start">Windgeschwindigkeit</text>
+<rect x="262" y="228" width="38" height="24" rx="4" fill="#222" stroke="#333"/>
+<text x="45" y="398" font-size="15" fill="#222" text-anchor="start" font-weight="bold">GELB</text>
+<text x="45" y="416" font-size="12" fill="#555" text-anchor="start">Versorgung der Fahne</text>
+<rect x="262" y="388" width="38" height="24" rx="4" fill="#fdd835" stroke="#333"/>
+<text x="45" y="624" font-size="15" fill="#222" text-anchor="start" font-weight="bold">ROT</text>
+<text x="45" y="642" font-size="12" fill="#555" text-anchor="start">gemeinsame Masse</text>
+<rect x="262" y="614" width="38" height="24" rx="4" fill="#d32f2f" stroke="#333"/>
+<text x="45" y="600" font-size="12" fill="#b71c1c" text-anchor="start" font-weight="bold">Achtung: Rot ist hier GND, nicht Plus!</text>
+<polyline points="300,170 800,170 800,150 900,150" fill="none" stroke="#2e7d32" stroke-width="5"/>
+<polyline points="300,240 830,240 830,178 900,178" fill="none" stroke="#222" stroke-width="5"/>
+<polyline points="300,400 440,400" fill="none" stroke="#8d6e00" stroke-width="7"/>
+<polyline points="300,400 440,400" fill="none" stroke="#fdd835" stroke-width="5"/>
+<polyline points="530,400 690,400" fill="none" stroke="#7b1fa2" stroke-width="5"/>
+<polyline points="600,345 690,345 690,598 900,598" fill="none" stroke="#7b1fa2" stroke-width="5"/>
+<polyline points="600,240 600,262" fill="none" stroke="#222" stroke-width="3"/>
+<polyline points="600,322 600,345" fill="none" stroke="#7b1fa2" stroke-width="3"/>
+<polyline points="300,626 900,626" fill="none" stroke="#d32f2f" stroke-width="5"/>
+<rect x="440" y="386" width="90" height="28" fill="#e3f2fd" stroke="#333" stroke-width="2"/>
+<text x="485" y="405" font-size="13" fill="#222" text-anchor="middle" font-weight="bold">R2 100 kΩ</text>
+<rect x="586" y="262" width="28" height="60" fill="#fff3e0" stroke="#333" stroke-width="2"/>
+<text x="575" y="297" font-size="13" fill="#222" text-anchor="end" font-weight="bold">R1 100 kΩ</text>
+<circle cx="600" cy="240" r="6" fill="#222"/>
+<circle cx="690" cy="400" r="6" fill="#7b1fa2"/>
+<text x="360" y="160" font-size="13" fill="#2e7d32" text-anchor="start" font-weight="bold">Grün direkt an Pin 7, kein Widerstand</text>
+<text x="360" y="230" font-size="13" fill="#222" text-anchor="start" font-weight="bold">Schwarz an Pin 6</text>
+<text x="315" y="437" font-size="13" fill="#8d6e00" text-anchor="start" font-weight="bold">Gelb nur über R2 an 3V3</text>
+<text x="705" y="500" font-size="15" fill="#7b1fa2" text-anchor="start" font-weight="bold">3V3</text>
+<text x="360" y="616" font-size="13" fill="#d32f2f" text-anchor="start" font-weight="bold">Rot direkt an GND</text>
+<rect x="880" y="115" width="270" height="535" rx="12" fill="#1b5e20" stroke="#0d3b10" stroke-width="2"/>
+<text x="880" y="104" font-size="13" fill="#1b5e20" text-anchor="start" font-weight="bold">Heltec V3, Display zu dir, USB unten</text>
+<circle cx="900" cy="626" r="10" fill="#ffd54f" stroke="#d32f2f" stroke-width="4"/>
+<text x="918" y="632" font-size="17" fill="#fff" text-anchor="start" font-weight="bold">GND</text>
+<text x="962" y="631" font-size="11" fill="#c8e6c9" text-anchor="start">Pos. 1</text>
+<circle cx="900" cy="598" r="10" fill="#ffd54f" stroke="#7b1fa2" stroke-width="4"/>
+<text x="918" y="604" font-size="17" fill="#fff" text-anchor="start" font-weight="bold">3V3</text>
+<text x="962" y="603" font-size="11" fill="#c8e6c9" text-anchor="start">Pos. 2</text>
+<circle cx="900" cy="570" r="5" fill="#5d8a60"/>
+<text x="918" y="574" font-size="11" fill="#9ccc9f" text-anchor="start">3V3</text>
+<circle cx="900" cy="542" r="5" fill="#5d8a60"/>
+<text x="918" y="546" font-size="11" fill="#9ccc9f" text-anchor="start">37</text>
+<circle cx="900" cy="514" r="5" fill="#5d8a60"/>
+<text x="918" y="518" font-size="11" fill="#9ccc9f" text-anchor="start">46</text>
+<circle cx="900" cy="486" r="5" fill="#5d8a60"/>
+<text x="918" y="490" font-size="11" fill="#9ccc9f" text-anchor="start">45</text>
+<circle cx="900" cy="458" r="5" fill="#5d8a60"/>
+<text x="918" y="462" font-size="11" fill="#9ccc9f" text-anchor="start">42</text>
+<circle cx="900" cy="430" r="5" fill="#5d8a60"/>
+<text x="918" y="434" font-size="11" fill="#9ccc9f" text-anchor="start">41</text>
+<circle cx="900" cy="402" r="5" fill="#5d8a60"/>
+<text x="918" y="406" font-size="11" fill="#9ccc9f" text-anchor="start">40</text>
+<circle cx="900" cy="374" r="5" fill="#5d8a60"/>
+<text x="918" y="378" font-size="11" fill="#9ccc9f" text-anchor="start">39</text>
+<circle cx="900" cy="346" r="5" fill="#5d8a60"/>
+<text x="918" y="350" font-size="11" fill="#9ccc9f" text-anchor="start">38</text>
+<circle cx="900" cy="318" r="5" fill="#5d8a60"/>
+<text x="918" y="322" font-size="11" fill="#9ccc9f" text-anchor="start">1</text>
+<circle cx="900" cy="290" r="5" fill="#5d8a60"/>
+<text x="918" y="294" font-size="11" fill="#9ccc9f" text-anchor="start">2</text>
+<circle cx="900" cy="262" r="5" fill="#5d8a60"/>
+<text x="918" y="266" font-size="11" fill="#9ccc9f" text-anchor="start">3</text>
+<circle cx="900" cy="234" r="5" fill="#5d8a60"/>
+<text x="918" y="238" font-size="11" fill="#9ccc9f" text-anchor="start">4</text>
+<circle cx="900" cy="206" r="5" fill="#5d8a60"/>
+<text x="918" y="210" font-size="11" fill="#9ccc9f" text-anchor="start">5</text>
+<circle cx="900" cy="178" r="10" fill="#ffd54f" stroke="#222" stroke-width="4"/>
+<text x="918" y="184" font-size="17" fill="#fff" text-anchor="start" font-weight="bold">6</text>
+<text x="962" y="183" font-size="11" fill="#c8e6c9" text-anchor="start">Pos. 17</text>
+<circle cx="900" cy="150" r="10" fill="#ffd54f" stroke="#2e7d32" stroke-width="4"/>
+<text x="918" y="156" font-size="17" fill="#fff" text-anchor="start" font-weight="bold">7</text>
+<text x="962" y="155" font-size="11" fill="#c8e6c9" text-anchor="start">Pos. 18</text>
+<rect x="1015" y="200" width="120" height="250" fill="#0b1a2e" stroke="#9ab"/>
+<text x="1075" y="330" font-size="13" fill="#7fd3ff" text-anchor="middle">OLED</text>
+<rect x="1045" y="636" width="60" height="26" rx="6" fill="#9e9e9e" stroke="#555"/>
+<text x="1075" y="680" font-size="12" fill="#333" text-anchor="middle">USB-C</text>
+<rect x="30" y="700" width="360" height="180" rx="10" fill="#fffde7" stroke="#e0c060"/>
+<text x="45" y="725" font-size="14" fill="#222" text-anchor="start" font-weight="bold">1. Vorher messen (Kabel abgezogen)</text>
+<text x="45" y="749" font-size="12" fill="#222" text-anchor="start">Rot–Gelb: ca. 20 kΩ, konstant</text>
+<text x="45" y="769" font-size="12" fill="#222" text-anchor="start">Rot–Grün: läuft beim Drehen von 0 bis 20 kΩ</text>
+<text x="45" y="789" font-size="12" fill="#222" text-anchor="start">Fahne nach Süden (zum Mast): je ca. 10 kΩ</text>
+<text x="45" y="809" font-size="12" fill="#222" text-anchor="start">Passt das, so verkabeln wie oben.</text>
+<text x="45" y="829" font-size="12" fill="#222" text-anchor="start">USB abziehen, solange du umsteckst.</text>
+<rect x="410" y="700" width="360" height="180" rx="10" fill="#e8f5e9" stroke="#81b784"/>
+<text x="425" y="725" font-size="14" fill="#222" text-anchor="start" font-weight="bold">2. Danach prüfen (mV auf dem Display)</text>
+<text x="425" y="749" font-size="12" fill="#222" text-anchor="start">Fahne drehen: ca. 0 bis 520 mV, gleitend</text>
+<text x="425" y="769" font-size="12" fill="#222" text-anchor="start">Fahne nach Süden: ca. 260 mV</text>
+<text x="425" y="789" font-size="12" fill="#222" text-anchor="start">Am Nullpunkt springt der Wert, das ist normal.</text>
+<text x="425" y="809" font-size="12" fill="#222" text-anchor="start">Zeigt das Display „??“, ist der Wert zu hoch</text>
+<text x="425" y="829" font-size="12" fill="#222" text-anchor="start">oder ein Kontakt offen.</text>
+<rect x="790" y="700" width="380" height="180" rx="10" fill="#f3e5f5" stroke="#b39ddb"/>
+<text x="805" y="725" font-size="14" fill="#222" text-anchor="start" font-weight="bold">Widerstände und Kondensator</text>
+<text x="805" y="749" font-size="12" fill="#222" text-anchor="start">100 kΩ = Braun-Schwarz-Schwarz-Orange-Braun</text>
+<text x="805" y="769" font-size="12" fill="#222" text-anchor="start">Nicht 10 Ω nehmen (4. Ring Gold)!</text>
+<text x="805" y="789" font-size="12" fill="#222" text-anchor="start">Anderer Wert für R2: VANE_R2_OHM und</text>
+<text x="805" y="809" font-size="12" fill="#222" text-anchor="start">VANE_ATTEN in config.h anpassen.</text>
+<text x="805" y="829" font-size="12" fill="#222" text-anchor="start">C1 (100 nF) später: zwischen Pin 6 und GND.</text>
+</svg>

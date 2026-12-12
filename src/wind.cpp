@@ -1,6 +1,8 @@
 #include "wind.h"
 #include "config.h"
 #include <math.h>
+#include <driver/adc.h>
+#include <driver/rtc_io.h>
 
 // ---------------------------------------------------------------------------
 // Anemometer: Interrupt zählt Reed-Schließungen
@@ -17,37 +19,46 @@ static void IRAM_ATTR onAnemo() {
 }
 
 // ---------------------------------------------------------------------------
-// Windfahne: Standard-Widerstandsnetzwerk (Misol/SparkFun/Argent, 16 Stellungen)
-// Stimmt die Dachboden-Fahne nicht damit überein: im Sensortest die mV je
-// Stellung notieren und hier die Widerstände (oder direkt mV) eintragen.
+// Windfahne: Davis-Poti (20k), Spannung proportional zum Winkel
 // ---------------------------------------------------------------------------
-struct VanePos { float deg; float ohm; };
-static const VanePos VANE_TABLE[16] = {
-  {  0.0, 33000}, { 22.5,  6570}, { 45.0,  8200}, { 67.5,   891},
-  { 90.0,  1000}, {112.5,   688}, {135.0,  2200}, {157.5,  1410},
-  {180.0,  3900}, {202.5,  3140}, {225.0, 16000}, {247.5, 14120},
-  {270.0,120000}, {292.5, 42120}, {315.0, 64900}, {337.5, 21880},
-};
-static float s_vaneExpectedMv[16];
-
 static uint16_t readVaneMv() {
   uint32_t sum = 0;
   for (int i = 0; i < 16; i++) sum += analogReadMilliVolts(PIN_VANE);
   return sum / 16;
 }
 
-static void decodeVane(uint16_t mv, LiveValues& lv) {
-  int best = 0;
-  float bestErr = 1e9;
-  for (int i = 0; i < 16; i++) {
-    float e = fabsf(mv - s_vaneExpectedMv[i]);
-    if (e < bestErr) { bestErr = e; best = i; }
+// Rohwert (0..4095) mit zugeschaltetem internem Pull-up: erkennt einen offenen
+// Schleifer, der sonst nur zufällige Spannungen liefert. Erst nach readVaneMv()
+// aufrufen und nicht analogRead() nehmen: das setzt den Pin jedes Mal zurück
+// und schaltet den Pull-up dabei wieder ab.
+static uint16_t readVanePulledRaw() {
+  // voller Messbereich; vor dem Pull-up, weil auch das den Pin zurücksetzt.
+  // Das nächste analogReadMilliVolts() stellt wieder VANE_ATTEN ein.
+  adc1_config_channel_atten(ADC1_CHANNEL_6, ADC_ATTEN_DB_12);  // = GPIO7
+  rtc_gpio_pullup_en((gpio_num_t)PIN_VANE);
+  delay(VANE_SETTLE_MS);
+  uint32_t sum = 0;
+  for (int i = 0; i < 16; i++) sum += adc1_get_raw(ADC1_CHANNEL_6);
+  rtc_gpio_pullup_dis((gpio_num_t)PIN_VANE);
+  return sum / 16;
+}
+
+static void decodeVane(LiveValues& lv) {
+  static int lastDeg = -1;  // letzter gültiger Rohwinkel
+  int deg;
+  if (lv.vaneMv > VANE_MAX_MV) { lv.dirDeg = -1; return; }
+  if (lv.vanePulledRaw > VANE_OPEN_RAW) {
+    // Lücke des Potis bei Nord, sonst Kabelbruch. Ein Bruch fällt damit erst auf,
+    // wenn die Fahne vorher nicht nahe Nord stand.
+    bool nearNorth = lastDeg >= 0 && (lastDeg <= VANE_GAP_DEG || lastDeg >= 360 - VANE_GAP_DEG);
+    if (!nearNorth) { lv.dirDeg = -1; return; }
+    deg = 0;
+  } else {
+    deg = (int)lroundf(lv.vaneMv * 360.0f / VANE_FULL_MV);
+    if (deg > 359) deg = 359;  // Bauteiltoleranz am oberen Ende
+    lastDeg = deg;
   }
-  lv.vaneIndex = best;
-  lv.vaneErrMv = (int16_t)lroundf(bestErr);
-  // < VANE_MIN_MV: Pull-up fehlt oder Kurzschluss; zu weit weg: unbekannte Stellung/offen
-  if (mv < VANE_MIN_MV || bestErr > VANE_MAX_ERR_MV) { lv.dirDeg = -1; return; }
-  int deg = (int)lroundf(VANE_TABLE[best].deg) + VANE_OFFSET_DEG;
+  deg += VANE_OFFSET_DEG;
   lv.dirDeg = ((deg % 360) + 360) % 360;
 }
 
@@ -69,13 +80,9 @@ static bool     s_minuteReady = false;
 static MinuteRecord s_minuteRec;
 
 void windBegin() {
-  for (int i = 0; i < 16; i++) {
-    float r = VANE_TABLE[i].ohm;
-    s_vaneExpectedMv[i] = VANE_VCC_MV * r / (r + VANE_PULLUP_OHM);
-  }
   analogReadResolution(12);
-  analogSetPinAttenuation(PIN_VANE, ADC_11db);
-  pinMode(PIN_ANEMO, INPUT_PULLUP);  // zusätzlich externer 10k
+  analogSetPinAttenuation(PIN_VANE, VANE_ATTEN);
+  pinMode(PIN_ANEMO, INPUT_PULLUP);  // zusätzlich externer Pull-up R1
   attachInterrupt(digitalPinToInterrupt(PIN_ANEMO), onAnemo, FALLING);
   s_lastTickMs = millis();
 }
@@ -131,7 +138,8 @@ bool windTick() {
 
   // Richtung: Vektormittel, gewichtet mit der Geschwindigkeit
   s_live.vaneMv = readVaneMv();
-  decodeVane(s_live.vaneMv, s_live);
+  s_live.vanePulledRaw = readVanePulledRaw();
+  decodeVane(s_live);
   if (s_live.dirDeg >= 0) {
     float w = s_live.speed > 0.05f ? s_live.speed : 0.05f;  // bei Flaute trotzdem Richtung
     float rad = s_live.dirDeg * PI / 180.0f;

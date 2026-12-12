@@ -17,8 +17,7 @@ struct LiveValues {
   float    gustMinute; // m/s, bisherige Böe der laufenden Minute
   uint16_t vaneMv;
   int16_t  dirDeg;     // -1 = ungültig
-  int16_t  vaneErrMv;  // Abstand zum nächsten Tabellenwert
-  uint8_t  vaneIndex;  // 0..15
+  uint16_t vanePulledRaw; // ADC-Rohwert mit internem Pull-up (offen = Anschlag)
 };
 
 void windBegin();

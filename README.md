@@ -1,23 +1,24 @@
 # Windstation Kollund – Prototyp
 
-Heltec WiFi LoRa 32 V3 (HTIT-WB32LAF) liest ein Reed-Anemometer und eine Windfahne (Widerstandsnetz)
+Heltec WiFi LoRa 32 V3 (HTIT-WB32LAF) liest ein Reed-Anemometer und eine Windfahne (Davis, 20-kΩ-Poti)
 aus und sendet Minutenwerte per LoRaWAN an TTN.
 
-![Verdrahtung](docs/verdrahtung.png)
+![Verdrahtung](docs/verdrahtung-davis.png)
 
 ## Reihenfolge
 
-1. **Sensor ausmessen** (Multimeter, Ohm): Welches Aderpaar springt beim Drehen der Schalen zwischen 0 Ω und offen
-   (= Anemometer), welches ändert den Widerstand beim Drehen der Fahne (= Windfahne)? Notiere je Stellung den Wert.
-2. **Verdrahten** wie in der Skizze: Anemometer an GPIO6, Windfahne an GPIO7, je 10 kΩ nach 3V3, 100 nF an GPIO6.
+1. **Sensor ausmessen** (Multimeter, Ohm): Rot–Gelb konstant ca. 20 kΩ, Rot–Grün läuft beim Drehen der Fahne
+   gleitend von 0 bis 20 kΩ, Schwarz–Rot schaltet beim Drehen der Schalen.
+2. **Verdrahten** wie in der Skizze: Rot an GND, Schwarz an GPIO6 (100 kΩ nach 3V3), Grün an GPIO7,
+   Gelb über 100 kΩ an 3V3. Reserve-Pins und Energieversorgung: `docs/verdrahtung.png`
+   (die Fahne ist dort noch für ein Widerstandsnetz gezeichnet).
 3. **Sensortest ohne Funk:**
    ```
    pio run -e sensortest -t upload -t monitor
    ```
-   Pro Sekunde kommt eine Zeile `Pulse/s | Hz | m/s | Böe | Fahne mV | Index | Abw. mV | Richtung`.
-   - Schalen drehen: Pulse zählen hoch. Eine Umdrehung = 1 Puls (Misol) bzw. so viele, wie der Reed schaltet.
-   - Fahne langsam in alle 16 Richtungen drehen: `Abw. mV` sollte klein sein (< 50). Ist es groß, passt die
-     Tabelle in `src/wind.cpp` nicht. Dann die gemessenen mV bzw. Widerstände eintragen.
+   Pro Sekunde kommt eine Zeile `Pulse/s | Hz | m/s | Böe | Fahne mV | Pruef roh | Richtung`.
+   - Schalen drehen: Pulse zählen hoch, 1 Puls je Umdrehung.
+   - Fahne langsam drehen: ca. 0 bis 520 mV, gleitend, nach Süden ca. 260 mV. `?` heißt: Wert zu hoch oder offen.
 4. **Antenne anstecken** (IPEX). Ohne Antenne nie mit Funk starten.
 5. **TTN:** Application und End Device anlegen (manuell, Europe 863-870 MHz SF9,
    *LoRaWAN Specification 1.1.0*, *RP001 Regional Parameters 1.1 revision A*), DevEUI/JoinEUI/AppKey/NwkKey
@@ -55,5 +56,5 @@ Senden und Empfangen direkt zwischen den Boards, ohne TTN (869,525 MHz, abwechse
 
 ## Konfiguration
 
-`src/config.h`: Pins, Anemometer-Faktor (`ANEMO_MS_PER_HZ`), Pull-up, Nordabgleich (`VANE_OFFSET_DEG`),
+`src/config.h`: Pins, Anemometer-Faktor (`ANEMO_MS_PER_HZ`), R2 der Fahne (`VANE_R2_OHM`, `VANE_ATTEN`), Nordabgleich (`VANE_OFFSET_DEG`),
 Sendeintervall. Die Akkuspannung (`VBAT_CTRL_ON`) zeigt bei V3.2-Boards 0 V an. Dann auf `HIGH` stellen.

@@ -26,20 +26,26 @@
 // ---------------------------------------------------------------------------
 // Windsensor (an Header J3; beides RTC-GPIOs -> später ULP-Zähler möglich)
 // ---------------------------------------------------------------------------
-#define PIN_ANEMO  6    // Reed-Kontakt gegen GND, 10k Pull-up auf 3V3
-#define PIN_VANE   7    // ADC1_CH6, Windfahne gegen GND, 10k Pull-up auf 3V3
+#define PIN_ANEMO  6    // Reed-Kontakt gegen GND, 100k Pull-up auf 3V3
+#define PIN_VANE   7    // ADC1_CH6, Schleifer (grün) des Davis-Potis
 
-// Anemometer: m/s pro Hz Schaltfrequenz.
-// Misol/SparkFun/Ventus-Ersatzteile: 2,4 km/h pro Hz = 0,6667 m/s.
-// Davis 6410: 1,006 m/s pro Hz. Mit dem Datenblatt der Dachboden-Station prüfen!
-#define ANEMO_MS_PER_HZ    0.6667f
+// Anemometer Davis 6410: V[mph] = P * 2,25 / T, also 1,0058 m/s pro Hz (1 Puls je Umdrehung)
+#define ANEMO_MS_PER_HZ    1.0058f
 #define ANEMO_DEBOUNCE_US  3000      // Reed prellt; 3 ms erlauben > 300 Hz
 
-// Windfahne: Pull-up-Widerstand und Versorgung des Spannungsteilers
-#define VANE_PULLUP_OHM    10000.0f
-#define VANE_VCC_MV        3300.0f
-#define VANE_MAX_ERR_MV    200       // weiter weg vom Tabellenwert = ungültig
-#define VANE_MIN_MV        100       // darunter: Pull-up fehlt/Kurzschluss (kleinster echter Wert ~210 mV)
+// Windfahne Davis: 20k-Poti, 3V3 -> R2 -> gelb, rot = GND, grün = Schleifer.
+// Die Spannung am Schleifer steigt linear von 0 (0°) bis VANE_FULL_MV (360°).
+#define VANE_R2_OHM        100000.0f
+#define VANE_POT_OHM       18800.0f  // Nennwert 20k; abgeglichen am Endwert (~522 mV) im Drehtest
+#define VANE_FULL_MV       (3300.0f * VANE_POT_OHM / (VANE_POT_OHM + VANE_R2_OHM))  // 100k: 522 mV
+#define VANE_ATTEN         ADC_0db   // Messbereich bis 950 mV; bei R2 = 10k (2200 mV): ADC_11db
+#define VANE_MAX_MV        (VANE_FULL_MV * 1.25f)  // darüber: Masse (rot) fehlt
+// Kontrollmessung mit internem Pull-up (~45k): am Poti steigt der Wert nur wenig,
+// ein offener Schleifer läuft an den Anschlag
+#define VANE_OPEN_RAW      3800      // von 4095
+// Das Poti hat bei Nord eine Lücke ohne Kontakt: offen + zuletzt so nah an Nord = 0°
+#define VANE_GAP_DEG       40
+#define VANE_SETTLE_MS     5         // Umschaltzeit, reicht auch mit 100 nF an GPIO7
 // Nordabgleich: Grad, die auf die Rohrichtung addiert werden (Montage am Mast)
 #define VANE_OFFSET_DEG    0
 
