@@ -8,6 +8,7 @@
 #include <U8g2lib.h>
 #include "config.h"
 #include "wind.h"
+#include "sensors/wind_sensor.h"
 
 #ifndef NO_LORA
 #include <RadioLib.h>
@@ -121,7 +122,7 @@ static void tryJoin() {
 }
 
 // Payload v1:
-//  [0] Version=1  [1..2] Akku mV  [3..4] Windfahne roh mV  [5] Anzahl n
+//  [0] Version=1  [1..2] Akku mV  [3..4] Richtung roh (Davis: mV)  [5] Anzahl n
 //  je Minute 5 Byte: Mittel 0,1 m/s (u16), Böe 0,1 m/s (u16), Richtung 1,5° (u8, 255=?)
 static void sendUplink(bool withMacRequests) {
   uint8_t buf[6 + 5 * MAX_QUEUED_MINUTES];
@@ -130,7 +131,7 @@ static void sendUplink(bool withMacRequests) {
   while (n > 0 && 6 + 5 * n > maxLen) n--;
 
   vbatMv = readVbatMv();
-  uint16_t vane = windLive().vaneMv;
+  uint16_t vane = windLive().rawDir;
   buf[0] = 1;
   buf[1] = vbatMv >> 8; buf[2] = vbatMv & 0xFF;
   buf[3] = vane >> 8;   buf[4] = vane & 0xFF;
@@ -203,10 +204,10 @@ static void drawDisplay() {
   display.drawStr(0, 9, loraLine);
   snprintf(l, sizeof(l), "Wind %4.1f  Boe %4.1f", lv.speed, lv.gustMinute);
   display.drawStr(0, 20, l);
-  if (lv.dirDeg >= 0) snprintf(l, sizeof(l), "Ri %3d %-3s  %4umV", lv.dirDeg, compassName(lv.dirDeg), lv.vaneMv);
-  else                snprintf(l, sizeof(l), "Ri  ??     %4umV", lv.vaneMv);
+  if (lv.dirDeg >= 0) snprintf(l, sizeof(l), "Ri %3d %-3s  %4u", lv.dirDeg, compassName(lv.dirDeg), lv.rawDir);
+  else                snprintf(l, sizeof(l), "Ri  ??     %4u", lv.rawDir);
   display.drawStr(0, 31, l);
-  snprintf(l, sizeof(l), "Puls %lu  %4.1f Hz", (unsigned long)lv.totalPulses, lv.hz);
+  snprintf(l, sizeof(l), "Sensor %s", windSensor().name());
   display.drawStr(0, 42, l);
   snprintf(l, sizeof(l), "Queue %u  Akku %.2fV", queueLen, vbatMv / 1000.0f);
   display.drawStr(0, 53, l);
@@ -236,15 +237,15 @@ void setup() {
   if (!loraBegin()) nextJoinMs = UINT32_MAX;
 #endif
   drawDisplay();
-  Serial.println(F("Spalten: Pulse/s | Hz | m/s | Boe Min | Fahne mV | Pruef roh | Richtung"));
+  Serial.println(F("Spalten: m/s | Boe Min | Richtung | Rohwerte des Sensors"));
 }
 
 void loop() {
   if (windTick()) {
     const LiveValues& lv = windLive();
-    Serial.printf("%3lu | %5.2f | %5.2f | %5.2f | %4u mV | %4u | %s %d\n",
-                  (unsigned long)lv.pulses1s, lv.hz, lv.speed, lv.gustMinute, lv.vaneMv,
-                  lv.vanePulledRaw, compassName(lv.dirDeg), lv.dirDeg);
+    Serial.printf("%5.2f | %5.2f | %-3s %3d | ", lv.speed, lv.gustMinute, compassName(lv.dirDeg), lv.dirDeg);
+    windPrintDebug(Serial);
+    Serial.println();
     drawDisplay();
   }
 

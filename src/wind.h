@@ -10,18 +10,15 @@ struct MinuteRecord {
 
 // Live-Werte der letzten Sekunde (Anzeige + Kalibrierung)
 struct LiveValues {
-  uint32_t totalPulses;
-  uint32_t pulses1s;
-  float    hz;
-  float    speed;      // m/s, 1-s-Wert
+  float    speed;      // m/s, letzter Messwert
   float    gustMinute; // m/s, bisherige Böe der laufenden Minute
-  uint16_t vaneMv;
-  int16_t  dirDeg;     // -1 = ungültig
-  uint16_t vanePulledRaw; // ADC-Rohwert mit internem Pull-up (offen = Anschlag)
+  uint16_t rawDir;     // Rohwert der Richtung (Davis: mV)
+  int16_t  dirDeg;     // mit Nordabgleich, -1 = ungültig
 };
 
 void windBegin();
-bool windTick();                         // true, wenn neuer 1-s-Wert vorliegt
+bool windTick();                         // true, wenn ein neuer Messwert vorliegt
 bool windMinuteReady(MinuteRecord& out); // true, wenn eine Minute fertig ist
 const LiveValues& windLive();
+void windPrintDebug(Print& out);         // Rohwerte des Sensors
 const char* compassName(int deg);

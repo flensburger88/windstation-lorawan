@@ -24,7 +24,17 @@
 #define LORA_TCXO_V 1.8f
 
 // ---------------------------------------------------------------------------
-// Windsensor (an Header J3; beides RTC-GPIOs -> später ULP-Zähler möglich)
+// Windsensor: hier auswählen. Neuer Sensor = Klasse nach sensors/wind_sensor.h
+// plus Eintrag hier und in sensors/wind_sensor.cpp
+// ---------------------------------------------------------------------------
+#define WIND_SENSOR_DAVIS  1
+#define WIND_SENSOR        WIND_SENSOR_DAVIS
+
+// Nordabgleich: Grad, die auf die Rohrichtung addiert werden (Montage am Mast)
+#define VANE_OFFSET_DEG    0
+
+// ---------------------------------------------------------------------------
+// Davis 6410 (an Header J3; beides RTC-GPIOs -> später ULP-Zähler möglich)
 // ---------------------------------------------------------------------------
 #define PIN_ANEMO  6    // Reed-Kontakt gegen GND, 100k Pull-up auf 3V3
 #define PIN_VANE   7    // ADC1_CH6, Schleifer (grün) des Davis-Potis
@@ -46,8 +56,6 @@
 // Das Poti hat bei Nord eine Lücke ohne Kontakt: offen + zuletzt so nah an Nord = 0°
 #define VANE_GAP_DEG       40
 #define VANE_SETTLE_MS     5         // Umschaltzeit, reicht auch mit 100 nF an GPIO7
-// Nordabgleich: Grad, die auf die Rohrichtung addiert werden (Montage am Mast)
-#define VANE_OFFSET_DEG    0
 
 // ---------------------------------------------------------------------------
 // LoRaWAN / Sende-Logik (Prototyp: festes Intervall, Tag/Nacht kommt später)

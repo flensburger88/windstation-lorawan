@@ -16,7 +16,7 @@ aus und sendet Minutenwerte per LoRaWAN an TTN.
    ```
    pio run -e sensortest -t upload -t monitor
    ```
-   Pro Sekunde kommt eine Zeile `Pulse/s | Hz | m/s | Böe | Fahne mV | Pruef roh | Richtung`.
+   Pro Sekunde kommt eine Zeile `m/s | Böe | Richtung | Rohwerte des Sensors` (Davis: Impulse, mV, Prüfwert).
    - Schalen drehen: Pulse zählen hoch, 1 Puls je Umdrehung.
    - Fahne langsam drehen: ca. 0 bis 520 mV, gleitend, nach Süden ca. 260 mV. `?` heißt: Wert zu hoch oder offen.
 4. **Antenne anstecken** (IPEX). Ohne Antenne nie mit Funk starten.
@@ -53,6 +53,15 @@ sonst wird die DevNonce doppelt verwendet und TTN lehnt den nächsten Join ab.
 
 `pio run -e p2p_tx -t upload --upload-port COMx` und `pio run -e p2p_rx -t upload --upload-port COMy`:
 Senden und Empfangen direkt zwischen den Boards, ohne TTN (869,525 MHz, abwechselnd SF9 und SF12).
+
+## Anderen Windsensor anschließen
+
+`src/config.h` wählt den Sensor (`WIND_SENSOR`). Mittelwert, Böe, Nordabgleich und Funk kennen nur die
+Schnittstelle `WindSensor` in `src/sensors/wind_sensor.h`. Für einen neuen Sensor:
+
+1. Klasse mit `begin()` und `read()` in `src/sensors/` anlegen (Vorbild: `davis.h`/`davis.cpp`). `read()` liefert
+   Geschwindigkeit in m/s und Richtung in Grad, oder `false`, wenn es noch keinen neuen Wert gibt.
+2. Nummer in `config.h` und Zweig in `src/sensors/wind_sensor.cpp` ergänzen.
 
 ## Konfiguration
 
